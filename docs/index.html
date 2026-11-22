@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mohammad Karim’s cybersecurity portfolio, featuring a sourced FAA ground stop investigation and QA automation projects.">
+  <meta name="description" content="Mohammad Karim’s cybersecurity portfolio, featuring an FAA ground stop investigation, recent cyber incident briefs, and QA automation projects.">
   <meta name="theme-color" content="#170e0c">
   <title>Mohammad Karim | Cybersecurity Portfolio</title>
   <style>
@@ -164,6 +164,7 @@
       <a class="brand" href="#top"><span aria-hidden="true">◆</span> Mohammad Karim</a>
       <nav aria-label="Portfolio">
         <a href="#security">Security practice</a>
+        <a href="#cyber-incidents">Cyber incidents</a>
         <a href="#projects">QA projects</a>
         <a href="#connect">Connect</a>
       </nav>
@@ -198,7 +199,7 @@
       <section class="block" id="security" aria-labelledby="security-title">
         <header class="section-head">
           <h2 id="security-title">FAA ground stop investigation</h2>
-          <p>A defensive case study of the November 13, 2026 U.S. ground stop, based on public reporting through November 17.</p>
+          <p>A defensive case study of the November 13, 2026 U.S. ground stop, updated <time datetime="2026-11-22">November 22, 2026</time>.</p>
         </header>
 
         <article class="investigation" aria-label="Incident report">
@@ -211,7 +212,7 @@
             <div class="case-evidence">
               <p class="eyebrow">CVE assessment</p>
               <h3>No CVE publicly linked to the incident</h3>
-              <p>As of November 17, the FAA reported no indication of a cyberattack, and the public sources reviewed did not identify an incident-linked CVE. CVE IDs identify disclosed cybersecurity vulnerabilities. Identifying a router or its vendor alone does not establish a vulnerability match. <a href="#faa-source">[1]</a> <a href="#senate-source">[3]</a> <a href="#cve-source">[5]</a></p>
+              <p>The FAA reported no indication of a cyberattack. As of November 22, the sources reviewed identified no CVE tied to the outage. A CVE identifies a publicly disclosed vulnerability. Linking one to this incident would require evidence that the affected software and the observed behavior match the advisory. <a href="#faa-source">[1]</a> <a href="#cve-source">[5]</a> <a href="#reuters-faa-source">[7]</a></p>
             </div>
           </div>
 
@@ -219,7 +220,7 @@
             <section class="report-panel" aria-labelledby="mechanism-title">
               <h3 id="mechanism-title">How it happened</h3>
               <p>L3Harris was replacing a router at a radio communications site in El Dorado, Arkansas. The FAA identified El Dorado and a radar site in Amarillo, Texas, as possible sources of the excessive traffic. The FAA reported roughly 1,000 connection attempts per four to five seconds and instability at 17 of 22 en-route control centers. The network stabilized after L3Harris isolated the two sites. <a href="#faa-source">[1]</a></p>
-              <p><strong>Open question.</strong> The reviewed sources did not establish what generated the traffic or how the disruption spread. Configuration, software behavior, and interaction with legacy equipment are hypotheses to test. Senate committee members requested a technical briefing and independent validation of failover and rollback. <a href="#senate-source">[3]</a></p>
+              <p><strong>Open question.</strong> On November 17, DOT said investigators had reproduced the behavior associated with the El Dorado router in a lab. The underlying cause remained open in the sources reviewed. Configuration, software behavior, and interaction with legacy equipment are investigative hypotheses. <a href="#dot-investigation-source">[6]</a> <a href="#reuters-faa-source">[7]</a></p>
             </section>
 
             <section class="report-panel" aria-labelledby="timeline-title">
@@ -228,7 +229,8 @@
                 <li><strong>Nov. 13 · About 3:30 p.m.</strong> Technical problems began and the FAA ordered a nationwide ground stop that afternoon. <a href="#faa-source">[1]</a></li>
                 <li><strong>Nov. 13 · During the stop</strong> L3Harris isolated the two sites. The FAA reported that the network stabilized, then held departures while stability was checked. <a href="#faa-source">[1]</a></li>
                 <li><strong>Nov. 13 · 8:15 p.m.</strong> Air traffic began resuming after the stop was lifted. <a href="#dot-source">[2]</a></li>
-                <li><strong>Nov. 15–17</strong> The FAA released its preliminary account. Senate committee members publicly requested a root-cause explanation and evidence of readiness before more routers were deployed. <a href="#faa-source">[1]</a> <a href="#senate-source">[3]</a></li>
+                <li><strong>Nov. 15–17</strong> The FAA published its preliminary account and paused installation of the affected type of Juniper router. Senate committee members requested technical findings and evidence that failover and rollback would work. <a href="#faa-source">[1]</a> <a href="#senate-source">[3]</a> <a href="#dot-investigation-source">[6]</a></li>
+                <li><strong>Nov. 19</strong> The FAA administrator said a public explanation was expected soon. Reuters reported that he declined to disclose the findings at that briefing. <a href="#reuters-faa-source">[7]</a></li>
               </ol>
             </section>
           </div>
@@ -259,10 +261,37 @@
               <li id="senate-source"><a href="https://www.commerce.senate.gov/press/dem/release/commerce-committee-democrats-demand-clear-fact-based-answers-from-dot-faa-on-root-cause-of-nov-13th-nationwide-ground-stop/">Senate Commerce Committee members’ request for technical findings</a> · November 17, 2026</li>
               <li id="notam-source"><a href="https://www.faa.gov/newsroom/faa-notam-statement">FAA statements on the NOTAM outage</a> · January 2023</li>
               <li id="cve-source"><a href="https://www.cve.org/About/Overview">CVE Program overview</a></li>
+              <li id="dot-investigation-source"><a href="https://www.transportation.gov/briefing-room/icymi-trumps-transportation-secretary-sean-duffy-shares-update-nationwide-ground">U.S. Department of Transportation investigation update</a> · November 17, 2026</li>
+              <li id="reuters-faa-source"><a href="https://www.reuters.com/business/aerospace-defense/us-plans-announce-cause-outage-that-led-nationwide-ground-stop-faa-says-2026-11-19/">Reuters reporting on the FAA administrator’s update</a> · November 19, 2026</li>
             </ol>
           </section>
         </article>
       </section>
+      <section class="block" id="cyber-incidents" aria-labelledby="cyber-incidents-title">
+        <header class="section-head">
+          <h2 id="cyber-incidents-title">Recent cyber incidents</h2>
+          <p>Public-source briefs on what was reported, what evidence to request, and which controls to test.</p>
+        </header>
+
+        <div class="report-grid">
+          <article class="report-panel" aria-labelledby="vendor-incident-title">
+            <p class="eyebrow"><time datetime="2026-11-19">November 19, 2026</time> · Third-party risk</p>
+            <h3 id="vendor-incident-title">Financial services vendor cyberattacks</h3>
+            <p>JPMorgan Chase said service providers were targeted and that attackers may have accessed marketing data, including customer names and email addresses. Mastercard reported limited email exposure through a provider. Visa said its systems and payment data were unaffected.</p>
+            <p><strong>Analyst follow-up.</strong> Request the vendor’s access and export logs and a list of the data fields involved. Reconcile the results against what the vendor was authorized to store, then coordinate customer notifications and monitor for impersonation attempts.</p>
+            <p><a href="https://www.reuters.com/legal/government/jpmorgan-says-third-party-vendors-targeted-cyberattack-2026-11-19/">Reuters reporting with company statements</a></p>
+          </article>
+
+          <article class="report-panel" aria-labelledby="refrigeration-incident-title">
+            <p class="eyebrow"><time datetime="2026-11-04">November 4, 2026</time> · Operational technology</p>
+            <h3 id="refrigeration-incident-title">Cyber incidents affecting EU refrigeration systems</h3>
+            <p>A European Commission joint statement reported cybersecurity incidents affecting commercial refrigeration systems and similar devices across several EU member states since October 11, with another wave on November 1–2.</p>
+            <p><strong>Analyst follow-up.</strong> Inventory affected controllers and review remote-access logs. Work with site operators to validate network segmentation, verify that temperature alarms still reach staff, and exercise manual monitoring before isolating controllers.</p>
+            <p><a href="https://digital-strategy.ec.europa.eu/en/news/joint-statement-cyber-incidents-refrigeration-systems-across-eu">European Commission joint statement</a></p>
+          </article>
+        </div>
+      </section>
+
       <section class="block" id="projects" aria-labelledby="projects-title">
         <header class="section-head">
           <h2 id="projects-title">QA automation projects</h2>
