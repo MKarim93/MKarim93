@@ -8,6 +8,8 @@ I’m a QA engineer with 5+ years of experience in manual and automated testing,
 
 [FAA nationwide ground stop investigation](https://mkarim93.github.io/MKarim93/#security) examines the November 13, 2026 network disruption, reconstructs the incident timeline, assesses the public evidence for a CVE, and proposes controls for safer network changes and recovery.
 
+[Recent cyber incident briefs](https://mkarim93.github.io/MKarim93/#cyber-incidents) cover financial services vendor attacks and cyber incidents affecting commercial refrigeration, with evidence to request and controls to validate.
+
 ## Selected QA automation projects
 
 | Project | What it shows |
