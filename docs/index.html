@@ -189,7 +189,7 @@
             <ul>
               <li>Analyzing Windows sign-in logs and network traffic</li>
               <li>Practicing SOC alert triage and documenting evidence</li>
-              <li>Investigating the FAA ground stop and evaluating recovery controls</li>
+              <li>Tracking the FAA ground-stop investigation and evaluating how network monitoring, rollback, and recovery could be tested</li>
             </ul>
           </aside>
         </div>
@@ -199,7 +199,7 @@
       <section class="block" id="security" aria-labelledby="security-title">
         <header class="section-head">
           <h2 id="security-title">FAA ground stop investigation</h2>
-          <p>A defensive case study of the November 13, 2026 U.S. ground stop, updated <time datetime="2026-11-22">November 22, 2026</time>.</p>
+          <p>A defensive case study of the November 13, 2026 U.S. ground stop, updated <time datetime="2026-11-28">November 28, 2026</time>.</p>
         </header>
 
         <article class="investigation" aria-label="Incident report">
@@ -212,7 +212,7 @@
             <div class="case-evidence">
               <p class="eyebrow">CVE assessment</p>
               <h3>No CVE publicly linked to the incident</h3>
-              <p>The FAA reported no indication of a cyberattack. As of November 22, the sources reviewed identified no CVE tied to the outage. A CVE identifies a publicly disclosed vulnerability. Linking one to this incident would require evidence that the affected software and the observed behavior match the advisory. <a href="#faa-source">[1]</a> <a href="#cve-source">[5]</a> <a href="#reuters-faa-source">[7]</a></p>
+              <p>The FAA reported no indication of a cyberattack. As of November 28, the sources reviewed identified no CVE tied to the outage. Reuters reported on November 24 that router testing was ongoing. A CVE identifies a publicly disclosed vulnerability. Linking one to this incident would require evidence that the affected software and the observed behavior match the advisory. <a href="#faa-source">[1]</a> <a href="#cve-source">[5]</a> <a href="#reuters-faa-followup-source">[9]</a></p>
             </div>
           </div>
 
@@ -231,6 +231,7 @@
                 <li><strong>Nov. 13 · 8:15 p.m.</strong> Air traffic began resuming after the stop was lifted. <a href="#dot-source">[2]</a></li>
                 <li><strong>Nov. 15–17</strong> The FAA published its preliminary account and paused installation of the affected type of Juniper router. Senate committee members requested technical findings and evidence that failover and rollback would work. <a href="#faa-source">[1]</a> <a href="#senate-source">[3]</a> <a href="#dot-investigation-source">[6]</a></li>
                 <li><strong>Nov. 19</strong> The FAA administrator said a public explanation was expected soon. Reuters reported that he declined to disclose the findings at that briefing. <a href="#reuters-faa-source">[7]</a></li>
+                <li><strong>Nov. 24</strong> The Senate Commerce aviation subcommittee announced a hearing for December 2 at 10:00 a.m. Eastern to review how the FAA isolated the disruption, the status of the root-cause investigation, and steps to prevent a recurrence. <a href="#senate-hearing-source">[8]</a></li>
               </ol>
             </section>
           </div>
@@ -250,6 +251,7 @@
           <section class="report-panel" aria-labelledby="follow-up-title">
             <h3 id="follow-up-title">What evidence would close the case?</h3>
             <p>Compare approved change records with before-and-after configurations, network telemetry, and failover logs. Confirm the affected model, software version, and feature before checking vendor advisories for an exact match. This review draws on public statements and does not include internal FAA telemetry.</p>
+            <p><strong>Questions for the December 2 hearing.</strong> What generated the excess traffic? When did monitoring first detect it? What evidence showed the network was stable enough to resume departures? <a href="#senate-hearing-source">[8]</a></p>
             <p><strong>Earlier ground stop.</strong> On January 11, 2023, the FAA paused departures after a separate Notice to Air Missions (NOTAM) outage. Its preliminary review attributed that outage to accidental file deletion during database synchronization work. Both incidents make a case for testing recovery during maintenance, with different systems and reported failure mechanisms. <a href="#notam-source">[4]</a></p>
           </section>
 
@@ -263,6 +265,8 @@
               <li id="cve-source"><a href="https://www.cve.org/About/Overview">CVE Program overview</a></li>
               <li id="dot-investigation-source"><a href="https://www.transportation.gov/briefing-room/icymi-trumps-transportation-secretary-sean-duffy-shares-update-nationwide-ground">U.S. Department of Transportation investigation update</a> · November 17, 2026</li>
               <li id="reuters-faa-source"><a href="https://www.reuters.com/business/aerospace-defense/us-plans-announce-cause-outage-that-led-nationwide-ground-stop-faa-says-2026-11-19/">Reuters reporting on the FAA administrator’s update</a> · November 19, 2026</li>
+              <li id="senate-hearing-source"><a href="https://www.commerce.senate.gov/press/rep/release/preventing-the-next-ground-stop-modernizing-americas-air-traffic-control-system/">Senate Commerce Committee hearing announcement</a> · November 24, 2026</li>
+              <li id="reuters-faa-followup-source"><a href="https://www.reuters.com/world/us/us-transportation-secretary-testify-before-congress-air-traffic-outage-2026-11-24/">Reuters reporting on continued router testing</a> · November 24, 2026</li>
             </ol>
           </section>
         </article>
@@ -274,6 +278,14 @@
         </header>
 
         <div class="report-grid">
+          <article class="report-panel" aria-labelledby="maritime-incident-title">
+            <p class="eyebrow"><time datetime="2026-11-25">November 25, 2026</time> · Maritime cybersecurity</p>
+            <h3 id="maritime-incident-title">Reported cyberattacks on commercial vessels</h3>
+            <p>A Senate Commerce Committee statement highlighted reports of cyberattacks involving vessels carrying oil, liquefied petroleum, and chemicals. NPR reported that U.S. officials were investigating a possible link to Iran. Attribution remains under investigation.</p>
+            <p><strong>Analyst follow-up.</strong> Review remote-access and firewall logs for unusual sessions or configuration changes. Work with vessel operators to determine whether the activity reached systems used to operate the ship and what evidence would warrant escalation.</p>
+            <p><a href="https://www.commerce.senate.gov/press/dem/release/cantwell-statement-on-cyberattacks-against-maritime-industry/">Senate Commerce Committee statement</a> · <a href="https://www.knpr.org/npr/2026-11-24/the-u-s-government-is-investigating-iranian-ties-to-as-many-as-50-hacked-commercial-vessels">NPR reporting</a></p>
+          </article>
+
           <article class="report-panel" aria-labelledby="vendor-incident-title">
             <p class="eyebrow"><time datetime="2026-11-19">November 19, 2026</time> · Third-party risk</p>
             <h3 id="vendor-incident-title">Financial services vendor cyberattacks</h3>
