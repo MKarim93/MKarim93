@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mohammad Karim’s cybersecurity portfolio, featuring an FAA ground stop investigation, recent cyber incident briefs, and QA automation projects.">
+  <meta name="description" content="Mohammad Karim’s cybersecurity portfolio, featuring FAA and banking outage investigations, cyber incident briefs, and QA automation projects.">
   <meta name="theme-color" content="#170e0c">
   <title>Mohammad Karim | Cybersecurity Portfolio</title>
   <style>
@@ -164,6 +164,7 @@
       <a class="brand" href="#top"><span aria-hidden="true">◆</span> Mohammad Karim</a>
       <nav aria-label="Portfolio">
         <a href="#security">Security practice</a>
+        <a href="#banking-outage">Banking outage</a>
         <a href="#cyber-incidents">Cyber incidents</a>
         <a href="#projects">QA projects</a>
         <a href="#connect">Connect</a>
@@ -187,7 +188,7 @@
           <aside class="focus" aria-labelledby="focus-title">
             <p class="eyebrow" id="focus-title">Current focus</p>
             <ul>
-              <li>Investigating suspected account compromise in labs by correlating sign-in events and network activity</li>
+              <li><a href="#banking-outage">Investigating how the JPMorgan Chase outage delayed payments across banks</a></li>
               <li>Practicing SOC alert triage and documenting evidence</li>
               <li>Tracking the FAA ground-stop investigation and evaluating how network monitoring, rollback, and recovery could be tested</li>
             </ul>
@@ -271,6 +272,21 @@
           </section>
         </article>
       </section>
+      <section class="block" id="banking-outage" aria-labelledby="banking-outage-title">
+        <header class="section-head">
+          <h2 id="banking-outage-title">JPMorgan Chase banking outage investigation</h2>
+          <p>A public-source case study of the <time datetime="2026-11-16">November 16, 2026</time> disruption.</p>
+        </header>
+
+        <article class="report-panel" aria-labelledby="banking-findings-title">
+          <h3 id="banking-findings-title">How payment delays spread across institutions</h3>
+          <p>Chase attributed the disruption to a software bug in an on-premises system and said it had no evidence of a cyberattack. U.S. Bank said its own systems were unaffected, though customers could experience delays on some Zelle transfers. Zelle’s operator said its network remained operational.</p>
+          <p><strong>Evidence to request.</strong> Compare payment timestamps and status changes on both sides of a transfer. Review queue depth, retry logs, and partner acknowledgments to determine where delays began and when they cleared. The public reports leave the precise failure path open.</p>
+          <p><strong>Recovery checks to test.</strong> Use synthetic transactions to verify that retries do not create duplicate payments. Reconcile the backlog after service recovers and confirm that customers see accurate pending and completed statuses.</p>
+          <p><a href="https://www.reuters.com/legal/transactional/downdetector-reports-outages-major-us-banks-2026-11-16/">Reuters reporting with bank statements</a> · <a href="https://www.opb.org/article/2026/11/16/a-technical-issue-at-jpmorgan-chase-triggers-online-banking-delays-across-major-us-banks/">Associated Press reporting on Chase and Zelle</a></p>
+        </article>
+      </section>
+
       <section class="block" id="cyber-incidents" aria-labelledby="cyber-incidents-title">
         <header class="section-head">
           <h2 id="cyber-incidents-title">Recent cyber incidents</h2>
@@ -299,7 +315,8 @@
             <h3 id="refrigeration-incident-title">Cyber incidents affecting EU refrigeration systems</h3>
             <p>A European Commission joint statement reported cybersecurity incidents affecting commercial refrigeration systems and similar devices across several EU member states since October 11, with another wave on November 1–2.</p>
             <p><strong>Analyst follow-up.</strong> Inventory affected controllers and review remote-access logs. Work with site operators to validate network segmentation, verify that temperature alarms still reach staff, and exercise manual monitoring before isolating controllers.</p>
-            <p><a href="https://digital-strategy.ec.europa.eu/en/news/joint-statement-cyber-incidents-refrigeration-systems-across-eu">European Commission joint statement</a></p>
+            <p><strong>November 25 update.</strong> CISA added three Danfoss AK-SM 800A vulnerabilities to its Known Exploited Vulnerabilities catalog. Prioritize matching devices by firmware version and network exposure. The catalog entry establishes active exploitation of these flaws. Linking any one of them to a specific outage requires incident evidence.</p>
+            <p><a href="https://digital-strategy.ec.europa.eu/en/news/joint-statement-cyber-incidents-refrigeration-systems-across-eu">European Commission joint statement</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog">CISA’s November 25 catalog update</a></p>
           </article>
         </div>
       </section>
