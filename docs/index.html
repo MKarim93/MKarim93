@@ -154,6 +154,8 @@
     .report-controls dd { margin: .2rem 0 0; }
     .report-panel a { color: var(--rust); }
     .report-sources li { scroll-margin-top: 1rem; }
+    .kev-list { margin-block: .85rem; }
+    .kev-list time { display: block; color: var(--muted); font-size: .88rem; }
     @media (max-width: 48rem) { .report-grid, .report-controls { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -165,7 +167,10 @@
       <nav aria-label="Portfolio">
         <a href="#security">Security practice</a>
         <a href="#banking-outage">Banking outage</a>
+        <a href="#microsoft-365-outage">Microsoft 365 outage</a>
         <a href="#cyber-incidents">Cyber incidents</a>
+        <a href="#pi-hole-lab">Home lab</a>
+        <a href="#kev-watch">CVE watch</a>
         <a href="#projects">QA projects</a>
         <a href="#connect">Connect</a>
       </nav>
@@ -189,7 +194,7 @@
             <p class="eyebrow" id="focus-title">Current focus</p>
             <ul>
               <li><a href="#banking-outage">Investigating how the JPMorgan Chase outage delayed payments across banks</a></li>
-              <li>Practicing SOC alert triage and documenting evidence</li>
+              <li><a href="#pi-hole-lab">Planning a Pi-hole lab to test DNS filtering and recovery</a></li>
               <li>Tracking the FAA ground-stop investigation and evaluating how network monitoring, rollback, and recovery could be tested</li>
             </ul>
           </aside>
@@ -287,6 +292,20 @@
         </article>
       </section>
 
+      <section class="block" id="microsoft-365-outage" aria-labelledby="microsoft-365-outage-title">
+        <header class="section-head">
+          <h2 id="microsoft-365-outage-title">Microsoft 365 outage investigation</h2>
+          <p>A public-source case study of the global disruption that began on <time datetime="2026-11-12">November 12, 2026</time>.</p>
+        </header>
+        <article class="report-panel" aria-labelledby="microsoft-365-findings-title">
+          <h3 id="microsoft-365-findings-title">When incident responders lose email and chat</h3>
+          <p>Microsoft attributed the disruption to server issues affecting features tied to Exchange Online. Outlook, Teams, and Copilot were among the affected services. Microsoft said it was unaware of malicious activity and reported full recovery on November 14.</p>
+          <p><strong>Evidence to request.</strong> Compare provider notices with email delivery and meeting checks from affected and unaffected locations. Record which workflows failed, when they recovered, and what the provider disclosed about the shared dependency.</p>
+          <p><strong>Continuity exercise.</strong> Run an incident-response tabletop with Outlook and Teams unavailable. Use a preapproved communication channel outside Microsoft 365 and measure how long it takes to reach responders, assign an incident lead, and share the first status update.</p>
+          <p><a href="https://www.reuters.com/technology/microsoft-365-outlook-down-thousands-us-users-downdetector-shows-2026-11-12/">Reuters reporting with Microsoft’s statements</a></p>
+        </article>
+      </section>
+
       <section class="block" id="cyber-incidents" aria-labelledby="cyber-incidents-title">
         <header class="section-head">
           <h2 id="cyber-incidents-title">Recent cyber incidents</h2>
@@ -294,6 +313,14 @@
         </header>
 
         <div class="report-grid">
+          <article class="report-panel" aria-labelledby="dwp-incident-title">
+            <p class="eyebrow"><time datetime="2026-11-28">November 28, 2026</time> · UK public sector</p>
+            <h3 id="dwp-incident-title">Cyberattack on the UK Department for Work and Pensions</h3>
+            <p>The department confirmed an attempt to gain unauthorized access. It took several services offline as a precaution and reported that pension and benefit payments continued. As of November 28, the department said it had no evidence that personal data had been compromised.</p>
+            <p><strong>Analyst follow-up.</strong> Use authentication and access logs to determine whether any unauthorized sessions succeeded, preserve evidence before restoring services, and verify that public portals can return without interrupting payments.</p>
+            <p><a href="https://apnews.com/article/7ea75dd0b1b54f2ec7242cb9b8fa6c1d">Associated Press reporting with the department’s statement</a></p>
+          </article>
+
           <article class="report-panel" aria-labelledby="maritime-incident-title">
             <p class="eyebrow"><time datetime="2026-11-25">November 25, 2026</time> · Maritime cybersecurity</p>
             <h3 id="maritime-incident-title">Reported cyberattacks on commercial vessels</h3>
@@ -318,6 +345,33 @@
             <p><strong>November 25 update.</strong> CISA added three Danfoss AK-SM 800A vulnerabilities to its Known Exploited Vulnerabilities catalog. Prioritize matching devices by firmware version and network exposure. The catalog entry establishes active exploitation of these flaws. Linking any one of them to a specific outage requires incident evidence.</p>
             <p><a href="https://digital-strategy.ec.europa.eu/en/news/joint-statement-cyber-incidents-refrigeration-systems-across-eu">European Commission joint statement</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog">CISA’s November 25 catalog update</a></p>
           </article>
+        </div>
+      </section>
+
+      <section class="block" id="pi-hole-lab" aria-labelledby="pi-hole-lab-title">
+        <header class="section-head">
+          <h2 id="pi-hole-lab-title">Pi-hole DNS filtering lab</h2>
+          <p>Planned home lab to block ad and tracking domains and test DNS recovery.</p>
+        </header>
+        <article class="report-panel" aria-labelledby="pi-hole-test-title">
+          <h3 id="pi-hole-test-title">Validate filtering on one test device</h3>
+          <p>Run Pi-hole on a Linux host or VM and point one device’s DNS to it. Compare a permitted lookup with one for a test domain on the blocklist. Confirm both outcomes in the query log.</p>
+          <p><strong>Recovery checks.</strong> Test an allowlist exception, then stop Pi-hole and measure how long it takes to restore DNS using the device’s original settings.</p>
+          <p><strong>Portfolio evidence.</strong> Capture a network diagram, redacted query logs, and expected versus observed results for blocking, exceptions, and DNS recovery.</p>
+          <p><a href="https://docs.pi-hole.net/main/post-install/">Pi-hole post-install documentation</a></p>
+        </article>
+      </section>
+
+      <section class="block" id="kev-watch" aria-labelledby="kev-watch-title">
+        <header class="section-head">
+          <h2 id="kev-watch-title">Latest 10 known exploited CVEs</h2>
+          <p>Newest additions to CISA’s Known Exploited Vulnerabilities (KEV) catalog, ranked by date added. The list loads when you open the page.</p>
+        </header>
+        <div class="report-panel">
+          <p id="kev-status" role="status"></p>
+          <ol id="kev-list" class="report-sources kev-list" hidden></ol>
+          <noscript><p>Enable JavaScript to load the list here.</p></noscript>
+          <p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Browse the full CISA catalog</a></p>
         </div>
       </section>
 
@@ -359,5 +413,52 @@
       </nav>
     </div>
   </footer>
+  <script>
+    const kevStatus = document.getElementById("kev-status");
+    const kevList = document.getElementById("kev-list");
+
+    async function loadKevList() {
+      kevStatus.textContent = "Loading the latest CISA catalog…";
+
+      try {
+        const response = await fetch(
+          "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          { signal: AbortSignal.timeout(10000) },
+        );
+        if (!response.ok) throw new Error("CISA catalog request failed");
+
+        const catalog = await response.json();
+        const entries = catalog.vulnerabilities
+          .filter(entry => /^CVE-\d{4}-\d{4,19}$/.test(entry?.cveID) &&
+            /^\d{4}-\d{2}-\d{2}$/.test(entry.dateAdded) &&
+            typeof entry.vendorProject === "string" && typeof entry.product === "string")
+          .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded, "en") ||
+            a.cveID.localeCompare(b.cveID, "en", { numeric: true }))
+          .slice(0, 10);
+        if (entries.length === 0) throw new Error("CISA catalog returned no valid entries");
+
+        const items = document.createDocumentFragment();
+        for (const entry of entries) {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "https://www.cve.org/CVERecord?id=" + entry.cveID;
+          link.textContent = entry.cveID;
+          const added = document.createElement("time");
+          added.dateTime = entry.dateAdded;
+          added.textContent = "Added " + entry.dateAdded;
+          item.append(link, " · " + entry.vendorProject + " / " + entry.product, added);
+          items.append(item);
+        }
+
+        kevList.replaceChildren(items);
+        kevList.hidden = false;
+        kevStatus.textContent = "Showing " + entries.length + " entries from the CISA catalog.";
+      } catch {
+        kevStatus.textContent = "The live list is temporarily unavailable. View the full CISA catalog below.";
+      }
+    }
+
+    loadKevList();
+  </script>
 </body>
 </html>
