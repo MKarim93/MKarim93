@@ -154,8 +154,8 @@
     .report-controls dd { margin: .2rem 0 0; }
     .report-panel a { color: var(--rust); }
     .report-sources li { scroll-margin-top: 1rem; }
-    .kev-list { margin-block: .85rem; }
-    .kev-list time { display: block; color: var(--muted); font-size: .88rem; }
+    .owasp-list { margin-block: .85rem; }
+    .owasp-list time { display: block; color: var(--muted); font-size: .88rem; }
     @media (max-width: 48rem) { .report-grid, .report-controls { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -170,7 +170,7 @@
         <a href="#microsoft-365-outage">Microsoft 365 outage</a>
         <a href="#cyber-incidents">Cyber incidents</a>
         <a href="#pi-hole-lab">Home lab</a>
-        <a href="#kev-watch">CVE watch</a>
+        <a href="#owasp-watch">OWASP</a>
         <a href="#projects">QA projects</a>
         <a href="#connect">Connect</a>
       </nav>
@@ -193,6 +193,7 @@
           <aside class="focus" aria-labelledby="focus-title">
             <p class="eyebrow" id="focus-title">Current focus</p>
             <ul>
+              <li><a href="#owasp-watch">Studying OWASP web and API security risks through planned security validation labs</a></li>
               <li><a href="#banking-outage">Investigating how the JPMorgan Chase outage delayed payments across banks</a></li>
               <li><a href="#pi-hole-lab">Planning a Pi-hole lab to test DNS filtering and recovery</a></li>
               <li>Tracking the FAA ground-stop investigation and evaluating how network monitoring, rollback, and recovery could be tested</li>
@@ -313,6 +314,30 @@
         </header>
 
         <div class="report-grid">
+          <article class="report-panel" aria-labelledby="dec-update-0">
+            <p class="eyebrow"><time datetime="2026-12-02">2026-12-02</time> · Cryptographic resilience</p>
+            <h3 id="dec-update-0">NSA urges accelerated post-quantum migration</h3>
+            <p>NSA urged national security system operators to accelerate migration to post-quantum cryptography. A joint government statement said recent AI advances do not pose an immediate widespread threat to the cryptography discussed.</p>
+            <p><strong>Analyst follow-up.</strong> Inventory cryptographic dependencies, identify long-lived sensitive data, review migration plans and define interoperability and rollback tests.</p>
+            <p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advisory</a></p>
+          </article>
+
+          <article class="report-panel" aria-labelledby="dec-update-1">
+            <p class="eyebrow"><time datetime="2026-12-02">2026-12-02</time> · Government web application security</p>
+            <h3 id="dec-update-1">Global Affairs Canada export-control system breach</h3>
+            <p>Global Affairs Canada became aware of a breach of its NEXCOL web application on November 25. Its December 2 update identified approximately 4,600 affected individuals or organizations.</p>
+            <p><strong>Analyst follow-up.</strong> Review authentication, application and data-access logs; establish the scope of exposed records and validate containment before drawing conclusions about the attack vector.</p>
+            <p><a href="https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html">Government of Canada update</a></p>
+          </article>
+
+          <article class="report-panel" aria-labelledby="dec-update-2">
+            <p class="eyebrow"><time datetime="2026-11-30">2026-11-30</time> · Critical infrastructure</p>
+            <h3 id="dec-update-2">Port of Rotterdam employee-data incident</h3>
+            <p>The port authority disclosed a cyber incident involving access to employee information on November 30. The public disclosure does not establish that operational technology was compromised.</p>
+            <p><strong>Analyst follow-up.</strong> Review identity and access records, identify affected data, monitor for targeted phishing and verify separation between business and operational networks.</p>
+            <p><a href="https://www.portofrotterdam.com/en/news-and-press-releases/port-rotterdam-authority-investigates-cyber-incident">Port authority statement</a></p>
+          </article>
+
           <article class="report-panel" aria-labelledby="dwp-incident-title">
             <p class="eyebrow"><time datetime="2026-11-28">November 28, 2026</time> · UK public sector</p>
             <h3 id="dwp-incident-title">Cyberattack on the UK Department for Work and Pensions</h3>
@@ -362,17 +387,26 @@
         </article>
       </section>
 
-      <section class="block" id="kev-watch" aria-labelledby="kev-watch-title">
+      <section class="block" id="owasp-watch" aria-labelledby="owasp-watch-title">
         <header class="section-head">
-          <h2 id="kev-watch-title">Latest 10 known exploited CVEs</h2>
-          <p>Newest additions to CISA’s Known Exploited Vulnerabilities (KEV) catalog, ranked by date added. The list loads when you open the page.</p>
+          <h2 id="owasp-watch-title">OWASP application security watch</h2>
+          <p>Official OWASP Foundation blog updates and application security learning resources.</p>
         </header>
-        <div class="report-panel">
-          <p id="kev-status" role="status"></p>
-          <ol id="kev-list" class="report-sources kev-list" hidden></ol>
-          <noscript><p>Enable JavaScript to load the list here.</p></noscript>
-          <p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Browse the full CISA catalog</a></p>
-        </div>
+        <article class="report-panel">
+          <h3>Latest OWASP blog updates</h3>
+          <p id="owasp-status" role="status">Showing a saved snapshot from December 3, 2026.</p>
+          <ol id="owasp-list" class="report-sources owasp-list"><li><a href="https://github.com/OWASP/owasp.github.io/blob/main/_posts/2026-09-09-owasp-vulnerableapp-benchmarking-security-scanners.md">owasp vulnerableapp benchmarking security scanners</a><time datetime="2026-09-09">2026-09-09</time></li>
+<li><a href="https://github.com/OWASP/owasp.github.io/blob/main/_posts/2026-07-14-greenberg-statement.md">greenberg statement</a><time datetime="2026-07-14">2026-07-14</time></li>
+<li><a href="https://github.com/OWASP/owasp.github.io/blob/main/_posts/2026-07-06-cve-lite-cli-lab.md">cve lite cli lab</a><time datetime="2026-07-06">2026-07-06</time></li>
+<li><a href="https://github.com/OWASP/owasp.github.io/blob/main/_posts/2026-06-18-aikido-agentic-code-audit.md">aikido agentic code audit</a><time datetime="2026-06-18">2026-06-18</time></li>
+<li><a href="https://github.com/OWASP/owasp.github.io/blob/main/_posts/2026-06-09-dependency-track-v5.md">dependency track v5</a><time datetime="2026-06-09">2026-06-09</time></li></ol>
+          <p><a href="https://owasp.org/feed.xml">Official Atom feed</a> · <a href="https://github.com/OWASP/owasp.github.io/tree/main/_posts">Official blog source</a></p>
+        </article>
+        <article class="report-panel">
+          <h3>Application and API security — planned practice</h3>
+          <p>Study the OWASP Top 10:2025 and API Security Top 10:2023, then validate access control, authentication, input handling and logging in an authorized local lab. Document expected versus observed behavior, evidence, remediation and regression tests.</p>
+          <p><a href="https://top10.owasp.org/">OWASP Top 10:2025</a> · <a href="https://api-security.owasp.org/">API Security Top 10</a> · <a href="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop</a></p>
+        </article>
       </section>
 
       <section class="block" id="projects" aria-labelledby="projects-title">
@@ -414,51 +448,34 @@
     </div>
   </footer>
   <script>
-    const kevStatus = document.getElementById("kev-status");
-    const kevList = document.getElementById("kev-list");
-
-    async function loadKevList() {
-      kevStatus.textContent = "Loading the latest CISA catalog…";
-
+    async function loadOwaspPosts() {
+      const status = document.getElementById("owasp-status");
+      const list = document.getElementById("owasp-list");
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
-          { signal: AbortSignal.timeout(10000) },
-        );
-        if (!response.ok) throw new Error("CISA catalog request failed");
-
-        const catalog = await response.json();
-        const entries = catalog.vulnerabilities
-          .filter(entry => /^CVE-\d{4}-\d{4,19}$/.test(entry?.cveID) &&
-            /^\d{4}-\d{2}-\d{2}$/.test(entry.dateAdded) &&
-            typeof entry.vendorProject === "string" && typeof entry.product === "string")
-          .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded, "en") ||
-            a.cveID.localeCompare(b.cveID, "en", { numeric: true }))
-          .slice(0, 10);
-        if (entries.length === 0) throw new Error("CISA catalog returned no valid entries");
-
-        const items = document.createDocumentFragment();
-        for (const entry of entries) {
+        const response = await fetch("https://api.github.com/repos/OWASP/owasp.github.io/contents/_posts?ref=main", { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error("Feed unavailable");
+        const posts = await response.json();
+        const entries = posts.filter(p => p.type === "file" && /^\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_-]+\.md$/.test(p.name) && typeof p.html_url === "string" && p.html_url.startsWith("https://github.com/OWASP/owasp.github.io/blob/")).sort((a,b) => b.name.localeCompare(a.name)).slice(0,5);
+        if (!entries.length) throw new Error("No posts");
+        const fragment = document.createDocumentFragment();
+        for (const post of entries) {
           const item = document.createElement("li");
           const link = document.createElement("a");
-          link.href = "https://www.cve.org/CVERecord?id=" + entry.cveID;
-          link.textContent = entry.cveID;
-          const added = document.createElement("time");
-          added.dateTime = entry.dateAdded;
-          added.textContent = "Added " + entry.dateAdded;
-          item.append(link, " · " + entry.vendorProject + " / " + entry.product, added);
-          items.append(item);
+          link.href = post.html_url;
+          link.textContent = post.name.slice(11,-3).replace(/-/g," ");
+          const date = document.createElement("time");
+          date.dateTime = post.name.slice(0,10);
+          date.textContent = date.dateTime;
+          item.append(link,date);
+          fragment.append(item);
         }
-
-        kevList.replaceChildren(items);
-        kevList.hidden = false;
-        kevStatus.textContent = "Showing " + entries.length + " entries from the CISA catalog.";
+        list.replaceChildren(fragment);
+        status.textContent = "Showing the five newest posts from OWASP’s official blog repository.";
       } catch {
-        kevStatus.textContent = "The live list is temporarily unavailable. View the full CISA catalog below.";
+        status.textContent = "Live updates temporarily unavailable; showing the saved December 3, 2026 snapshot.";
       }
     }
-
-    loadKevList();
+    loadOwaspPosts();
   </script>
 </body>
 </html>
